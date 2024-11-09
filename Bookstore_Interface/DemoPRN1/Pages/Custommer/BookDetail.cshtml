@@ -92,7 +92,6 @@
 						<div class="main-logo">
 							<a href="@Url.Page("/Custommer/Home")"><img src="~/Images/main-logo.png" alt="logo"></a>
 						</div>
-
 					</div>
 
 					<div class="col-md-10">
@@ -202,6 +201,11 @@
 									<div class="item-price">
 										@String.Format("{0:N0} VNĐ", Model.currentBook.Price)
 									</div>
+									<a asp-page="/Custommer/ListBookByBookstore"
+									   asp-route-bookStoreId="@Model.currentBook.BookStoreId"
+									   class="btn-accent-arrow">
+										@Model.currentBook.BookStore.StoreName
+									</a>
 									<div class="btn-wrap">
 										<div class="button-row">
 										<form method="post" asp-page-handler="AddToCart">
@@ -260,6 +264,11 @@
 									<div class="item-price">
 											<span class="">@String.Format("{0:N0} VNĐ", book.Price)</span>
 									</div>
+									<a asp-page="/Custommer/ListBookByBookstore"
+										   asp-route-bookStoreId="@Model.currentBook.BookStoreId"
+										   class="btn-accent-arrow">
+											@Model.currentBook.BookStore.StoreName
+									</a>
 								</figcaption>
 							</div>
 							}
